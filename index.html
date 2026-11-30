@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorTools Pro</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1b;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:27px 15px;
+ background:linear-gradient(135deg,#101d3d,#123d75);
+}
+header h1{margin:0;color:#69aaff;font-size:29px}
+header p{color:#c1d5f5}
+.container{max-width:650px;margin:auto;padding:18px}
+.nav{display:flex;gap:8px;overflow-x:auto;margin:15px 0}
+.nav button{
+ flex:1;min-width:105px;background:#192744;
+ padding:13px 8px;font-size:14px;
+}
+button{
+ border:0;border-radius:10px;padding:13px;
+ background:#367fff;color:white;
+ font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.5}
+.tab{display:none}
+.tab.active{display:block}
+.card{
+ background:#121d33;border:1px solid #293e61;
+ border-radius:17px;padding:19px;margin-bottom:17px;
+}
+h2{color:#75adff;margin-top:0}
+label{display:block;margin:15px 0 7px}
+input,textarea,select{
+ width:100%;padding:13px;
+ border-radius:9px;border:1px solid #354b70;
+ background:#091428;color:white;font-size:15px;
+}
+textarea{min-height:100px;resize:vertical}
+.action{width:100%;margin-top:13px}
+.output{
+ background:#091428;border:1px solid #354b70;
+ border-radius:10px;padding:14px;margin-top:15px;
+ min-height:50px;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.small{color:#9eb1d0;font-size:13px}
+#qr{background:white;padding:12px;width:max-content;margin:18px auto;border-radius:8px}
+#qr img{display:block}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.styles button{background:#263b60}
+.ad{
+ border:1px dashed #60708c;
+ border-radius:10px;padding:20px;
+ text-align:center;color:#93a4bf;margin:20px 0;
+}
+footer{text-align:center;color:#8090aa;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>CreatorTools Pro</h1>
+<p>Smart tools for creators 🚀</p>
+</header>
+
+<div class="container">
+
+<div class="nav">
+<button onclick="showTab('bio',this)">Bio Generator</button>
+<button onclick="showTab('qrtool',this)">QR Generator</button>
+<button onclick="showTab('texttool',this)">Text Styler</button>
+</div>
+
+<!-- BIO GENERATOR -->
+<section class="tab active" id="bio">
+<div class="card">
+<h2>✨ Instagram Bio Generator</h2>
+
+<label>Your Name</label>
+<input id="bioName" placeholder="Enter your name">
+
+<label>Your Category</label>
+<select id="bioCategory">
+<option>Content Creator</option>
+<option>Developer</option>
+<option>Gamer</option>
+<option>Business</option>
+<option>Tech Lover</option>
+<option>Student</option>
+<option>Artist</option>
+</select>
+
+<label>Your Style</label>
+<select id="bioStyle">
+<option>Professional</option>
+<option>Cool</option>
+<option>Attitude</option>
+<option>Simple</option>
+</select>
+
+<button class="action" onclick="makeBio()">Generate Bio</button>
+<div class="output" id="bioOutput">Your bio will appear here...</div>
+<button class="action" onclick="copyElement('bioOutput')">Copy Bio</button>
+</div>
+
+<div class="card">
+<h2>🔥 Username Ideas</h2>
+<input id="userName" placeholder="Enter a name">
+<button class="action" onclick="makeUsername()">Generate Usernames</button>
+<div class="output" id="usernameOutput">Username ideas...</div>
+<button class="action" onclick="copyElement('usernameOutput')">Copy Usernames</button>
+</div>
+
+<div class="card">
+<h2>📸 Caption Generator</h2>
+<select id="captionType">
+<option>Motivation</option>
+<option>Attitude</option>
+<option>Friendship</option>
+<option>Success</option>
+<option>Technology</option>
+</select>
+<button class="action" onclick="makeCaption()">Generate Caption</button>
+<div class="output" id="captionOutput">Your caption...</div>
+<button class="action" onclick="copyElement('captionOutput')">Copy Caption</button>
+</div>
+</section>
+
+<!-- QR GENERATOR -->
+<section class="tab" id="qrtool">
+<div class="card">
+<h2>🔳 QR Code Generator</h2>
+
+<label>QR Type</label>
+<select id="qrType" onchange="changeQR()">
+<option value="url">Website URL</option>
+<option value="text">Plain Text</option>
+<option value="wifi">Wi-Fi Details</option>
+</select>
+
+<div id="qrUrlFields">
+<label>Enter URL</label>
+<input id="qrUrl" placeholder="https://example.com">
+</div>
+
+<div id="qrTextFields" style="display:none">
+<label>Enter Text</label>
+<textarea id="qrText" placeholder="Enter your message"></textarea>
+</div>
+
+<div id="qrWifiFields" style="display:none">
+<label>Wi-Fi Name (SSID)</label>
+<input id="wifiName" placeholder="Wi-Fi name">
+<label>Password</label>
+<input id="wifiPass" placeholder="Wi-Fi password">
+<label>Security</label>
+<select id="wifiSecurity">
+<option>WPA</option>
+<option>WEP</option>
+<option value="nopass">No Password</option>
+</select>
+</div>
+
+<button class="action" onclick="makeQR()">Generate QR Code</button>
+<div id="qr"></div>
+<button class="action" onclick="downloadQR()">Download QR PNG</button>
+<p class="small" id="qrStatus">Your QR code will appear above.</p>
+</div>
+</section>
+
+<!-- TEXT STYLER -->
+<section class="tab" id="texttool">
+<div class="card">
+<h2>💬 WhatsApp Text Styler</h2>
+
+<label>Enter Your Text</label>
+<textarea id="styleInput" placeholder="Type something..."></textarea>
+
+<div class="styles">
+<button onclick="formatText('bold')">Bold</button>
+<button onclick="formatText('italic')">Italic</button>
+<button onclick="formatText('mono')">Monospace</button>
+<button onclick="formatText('strike')">Strikethrough</button>
+<button onclick="formatText('underline')">Underline</button>
+<button onclick="formatText('fancy')">Fancy Text</button>
+</div>
+
+<div class="output" id="styleOutput">Styled text appears here...</div>
+<button class="action" onclick="copyElement('styleOutput')">Copy Styled Text</button>
+</div>
+</section>
+
+<div class="ad">
+Advertisement Space
+<br><span class="small">Ad network code can be added here after approval.</span>
+</div>
+
+<footer>© 2026 CreatorTools Pro | Made for Creators</footer>
+</div>
+
+<script>
+function showTab(id,btn){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.style.background='#192744');
+ btn.style.background='#367fff';
+}
+
+function copyElement(id){
+ const text=document.getElementById(id).textContent.trim();
+ if(!text || text.includes('will appear') || text.includes('ideas...')){
+  alert('Generate something first!');
+  return;
+ }
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+  .then(()=>alert('Copied successfully!'))
+  .catch(()=>fallbackCopy(text));
+ }else{
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text){
+ const t=document.createElement('textarea');
+ t.value=text;document.body.appendChild(t);
+ t.select();
+ try{document.execCommand('copy');alert('Copied!')}
+ catch(e){alert('Copy not supported.')}
+ t.remove();
+}
+
+// BIO GENERATOR
+function makeBio(){
+ const name=document.getElementById('bioName').value.trim() || 'Your Name';
+ const cat=document.getElementById('bioCategory').value;
+ const style=document.getElementById('bioStyle').value;
+ let bio='';
+
+ const options={
+ Professional:[
+ 'Building ideas into reality.',
+ 'Creating. Learning. Growing.',
+ 'Turning passion into progress.'
+ ],
+ Cool:[
+ 'Dream big. Stay original.',
+ 'Making my own story.',
+ 'Different mindset. New goals.'
+ ],
+ Attitude:[
+ 'My journey. My rules.',
+ 'Silent moves. Big dreams.',
+ 'No copy. Only original.'
+ ],
+ Simple:[
+ 'Just being myself.',
+ 'Learning something new every day.',
+ 'One step at a time.'
+ ]
+ };
+
+ const lines=options[style];
+ bio='👋 '+name+'\n'+
+ '🚀 '+cat+'\n'+
+ '✨ '+lines[Math.floor(Math.random()*lines.length)]+'\n'+
+ '📩 Connect with me';
+
+ document.getElementById('bioOutput').textContent=bio;
+}
+
+function makeUsername(){
+ const name=document.getElementById('userName').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(!name){alert('Enter a name first');return}
+
+ const suffix=['official','creator','world','hub','zone','x','pro','_01','studio','daily'];
+ const result=suffix.map(s=>name+s).join('\n');
+ document.getElementById('usernameOutput').textContent=result;
+}
+
+const captions={
+ Motivation:['Dreams need action, not excuses. 🚀','Keep learning. Keep growing. 🔥','Small steps. Big future.'],
+ Attitude:['Original is always better. 😎','My vibe, my rules.','Not here to copy anyone.'],
+ Friendship:['Good friends, great memories. ❤️','Together is better.','Real ones make life better.'],
+ Success:['Work quietly. Let progress speak.','Building my future every day.','Consistency creates results.'],
+ Technology:['Think. Code. Create. 💻','Turning ideas into technology.','Innovation starts with curiosity.']
+};
+
+function makeCaption(){
+ const type=document.getElementById('captionType').value;
+ const arr=captions[type];
+ document.getElementById('captionOutput').textContent=
+ arr[Math.floor(Math.random()*arr.length)];
+}
+
+// QR GENERATOR
+function changeQR(){
+ const type=document.getElementById('qrType').value;
+ document.getElementById('qrUrlFields').style.display=type==='url'?'block':'none';
+ document.getElementById('qrTextFields').style.display=type==='text'?'block':'none';
+ document.getElementById('qrWifiFields').style.display=type==='wifi'?'block':'none';
+}
+
+function makeQR(){
+ const type=document.getElementById('qrType').value;
+ let data='';
+
+ if(type==='url'){
+  data=document.getElementById('qrUrl').value.trim();
+  if(!data){alert('Enter a URL');return}
+  if(!/^https?:\/\//i.test(data)){
+   alert('Enter a valid URL starting with http:// or https://');
+   return;
+  }
+ }
+ if(type==='text'){
+  data=document.getElementById('qrText').value;
+  if(!data.trim()){alert('Enter text');return}
+ }
+ if(type==='wifi'){
+  const ssid=document.getElementById('wifiName').value;
+  const pass=document.getElementById('wifiPass').value;
+  const security=document.getElementById('wifiSecurity').value;
+  if(!ssid){alert('Enter Wi-Fi name');return}
+  const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
+  data='WIFI:T:'+security+';S:'+esc(ssid)+';P:'+esc(pass)+';;';
+ }
+ if(typeof QRCode==='undefined'){
+  alert('QR library did not load. Check internet connection.');
+  return;
+ }
+ const box=document.getElementById('qr');
+ box.innerHTML='';
+ new QRCode(box,{
+  text:data,width:220,height:220,
+  colorDark:'#000000',colorLight:'#ffffff',
+  correctLevel:QRCode.CorrectLevel.M
+ });
+ document.getElementById('qrStatus').textContent='QR code created successfully!';
+}
+
+function downloadQR(){
+ const box=document.getElementById('qr');
+ const img=box.querySelector('img');
+ const canvas=box.querySelector('canvas');
+ let url='';
+ if(img && img.src) url=img.src;
+ else if(canvas) url=canvas.toDataURL('image/png');
+ if(!url){alert('Generate QR first');return}
+ const a=document.createElement('a');
+ a.href=url;a.download='creator-tools-qr.png';
+ document.body.appendChild(a);a.click();a.remove();
+}
+
+// WHATSAPP TEXT STYLER
+function formatText(type){
+ const input=document.getElementById('styleInput').value;
+ if(!input){alert('Enter text first');return}
+
+ let output=input;
+ if(type==='bold') output='*'+input+'*';
+ if(type==='italic') output='_'+input+'_';
+ if(type==='mono') output='```'+input+'```';
+ if(type==='strike') output='~'+input+'~';
+ if(type==='underline') output=input.split('').map(c=>c+'\u0332').join('');
+ if(type==='fancy'){
+  output=input.replace(/[A-Za-z]/g,c=>{
+   const code=c.charCodeAt(0);
+   if(code>=65 && code<=90) return String.fromCodePoint(0x1D5D4+code-65);
+   if(code>=97 && code<=122) return String.fromCodePoint(0x1D5EE+code-97);
+   return c;
+  });
+ }
+ document.getElementById('styleOutput').textContent=output;
+}
+</script>
+</body>
+</html>
