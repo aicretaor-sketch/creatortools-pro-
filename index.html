@@ -2,12 +2,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <title>CreatorTools Pro - Free Online Creator Tools</title>
-<meta name="description" content="Free Instagram Bio Generator, Caption Generator, QR Code Generator and more.">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7827647284266872"
-crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CreatorTools Pro - Free Online Creator Tools</title>
+<meta name="description" content="Free Instagram Bio Generator, Username Ideas, Caption Generator, QR Code Generator and WhatsApp Text Styler.">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7827647284266872"
+crossorigin="anonymous"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -57,7 +59,10 @@ textarea{min-height:100px;resize:vertical}
  overflow-wrap:anywhere;
 }
 .small{color:#9eb1d0;font-size:13px}
-#qr{background:white;padding:12px;width:max-content;margin:18px auto;border-radius:8px}
+#qr{
+ background:white;padding:12px;width:max-content;
+ margin:18px auto;border-radius:8px
+}
 #qr img{display:block}
 .styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .styles button{background:#263b60}
@@ -206,10 +211,12 @@ footer{text-align:center;color:#8090aa;padding:20px}
 
 <div class="ad">
 Advertisement Space
-<br><span class="small">Ad network code can be added here after approval.</span>
+<br>
+<span class="small">Ad network code can be added here after approval.</span>
 </div>
 
 <footer>© 2026 CreatorTools Pro | Made for Creators</footer>
+
 </div>
 
 <script>
@@ -249,7 +256,6 @@ function makeBio(){
  const name=document.getElementById('bioName').value.trim() || 'Your Name';
  const cat=document.getElementById('bioCategory').value;
  const style=document.getElementById('bioStyle').value;
- let bio='';
 
  const options={
  Professional:[
@@ -275,7 +281,7 @@ function makeBio(){
  };
 
  const lines=options[style];
- bio='👋 '+name+'\n'+
+ const bio='👋 '+name+'\n'+
  '🚀 '+cat+'\n'+
  '✨ '+lines[Math.floor(Math.random()*lines.length)]+'\n'+
  '📩 Connect with me';
@@ -339,10 +345,12 @@ function makeQR(){
   const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
   data='WIFI:T:'+security+';S:'+esc(ssid)+';P:'+esc(pass)+';;';
  }
+
  if(typeof QRCode==='undefined'){
   alert('QR library did not load. Check internet connection.');
   return;
  }
+
  const box=document.getElementById('qr');
  box.innerHTML='';
  new QRCode(box,{
@@ -388,5 +396,6 @@ function formatText(type){
  document.getElementById('styleOutput').textContent=output;
 }
 </script>
+
 </body>
 </html>
